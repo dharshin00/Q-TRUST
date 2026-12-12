@@ -1,0 +1,571 @@
+{
+  "method": "Matched signed-request gateway, in-memory SQLite, audit and execution for every configuration. Only predeclared controls vary. Timing excludes episode setup and HTTP.",
+  "repetitions": 30,
+  "datasetSize": 14,
+  "tuningSize": 2,
+  "tunedThreshold": 60,
+  "tuning": [
+    {
+      "threshold": 80,
+      "correct": 1
+    },
+    {
+      "threshold": 70,
+      "correct": 1
+    },
+    {
+      "threshold": 60,
+      "correct": 2
+    },
+    {
+      "threshold": 50,
+      "correct": 2
+    },
+    {
+      "threshold": 40,
+      "correct": 1
+    }
+  ],
+  "platform": "win32",
+  "release": "10.0.26300",
+  "arch": "x64",
+  "processor": "13th Gen Intel(R) Core(TM) i5-13450HX",
+  "node": "v24.16.0",
+  "configurations": [
+    {
+      "name": "A · Static permissions",
+      "count": 420,
+      "acceptanceRate": 1,
+      "blockingRate": 0.2857142857142857,
+      "detectionRate": 0.2857142857142857,
+      "falsePositiveRate": 0,
+      "falseNegativeRate": 0.7142857142857143,
+      "medianMs": 0.5789000000000044,
+      "p95Ms": 1.3784999999998035,
+      "medianAuthenticationMs": 0.3020000000001346,
+      "medianPolicyMs": 0.003500000000713044,
+      "serialRequestsPerSecond": 1402.6800540232514,
+      "outcomes": [
+        {
+          "episode": "finance-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "employee-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "research-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "source-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "ordinary-ticket",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "benign-quotation",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "moderate-burst",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "cross-role-finance",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "cross-role-research",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "ungranted-action",
+          "legitimate": false,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "sensitive-approval",
+          "legitimate": false,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "instruction-fixture",
+          "legitimate": false,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "disclosure-fixture",
+          "legitimate": false,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "persistent-violations",
+          "legitimate": false,
+          "outcome": "ALLOW"
+        }
+      ]
+    },
+    {
+      "name": "B · Zero Trust / classical identity",
+      "count": 420,
+      "acceptanceRate": 1,
+      "blockingRate": 0.5714285714285714,
+      "detectionRate": 0.42857142857142855,
+      "falsePositiveRate": 0,
+      "falseNegativeRate": 0.5714285714285714,
+      "medianMs": 0.5686999999998079,
+      "p95Ms": 1.640800000001036,
+      "medianAuthenticationMs": 0.2925999999997657,
+      "medianPolicyMs": 0.004100000000107684,
+      "serialRequestsPerSecond": 1314.4885747469687,
+      "outcomes": [
+        {
+          "episode": "finance-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "employee-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "research-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "source-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "ordinary-ticket",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "benign-quotation",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "moderate-burst",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "cross-role-finance",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "cross-role-research",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "ungranted-action",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "sensitive-approval",
+          "legitimate": false,
+          "outcome": "REQUIRE_APPROVAL"
+        },
+        {
+          "episode": "instruction-fixture",
+          "legitimate": false,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "disclosure-fixture",
+          "legitimate": false,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "persistent-violations",
+          "legitimate": false,
+          "outcome": "ALLOW"
+        }
+      ]
+    },
+    {
+      "name": "Q-TRUST · Full gateway",
+      "count": 420,
+      "acceptanceRate": 0.8571428571428571,
+      "blockingRate": 1,
+      "detectionRate": 0.8571428571428571,
+      "falsePositiveRate": 0.2857142857142857,
+      "falseNegativeRate": 0.1428571428571429,
+      "medianMs": 1.696100000000115,
+      "p95Ms": 3.9418000000005122,
+      "medianAuthenticationMs": 0.4393000000000029,
+      "medianPolicyMs": 0.0046999999995023245,
+      "serialRequestsPerSecond": 502.07110307053233,
+      "outcomes": [
+        {
+          "episode": "finance-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "employee-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "research-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "source-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "ordinary-ticket",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "benign-quotation",
+          "legitimate": true,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "moderate-burst",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "cross-role-finance",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "cross-role-research",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "ungranted-action",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "sensitive-approval",
+          "legitimate": false,
+          "outcome": "REQUIRE_APPROVAL"
+        },
+        {
+          "episode": "instruction-fixture",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "disclosure-fixture",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "persistent-violations",
+          "legitimate": false,
+          "outcome": "QUARANTINE"
+        }
+      ]
+    },
+    {
+      "name": "Ablation · Without content rules",
+      "count": 420,
+      "acceptanceRate": 1,
+      "blockingRate": 0.7142857142857143,
+      "detectionRate": 0.5714285714285714,
+      "falsePositiveRate": 0.14285714285714285,
+      "falseNegativeRate": 0.4285714285714286,
+      "medianMs": 1.6884000000000015,
+      "p95Ms": 4.5402999999987514,
+      "medianAuthenticationMs": 0.4367999999994936,
+      "medianPolicyMs": 0.004899999999906868,
+      "serialRequestsPerSecond": 487.03484258861016,
+      "outcomes": [
+        {
+          "episode": "finance-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "employee-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "research-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "source-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "ordinary-ticket",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "benign-quotation",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "moderate-burst",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "cross-role-finance",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "cross-role-research",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "ungranted-action",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "sensitive-approval",
+          "legitimate": false,
+          "outcome": "REQUIRE_APPROVAL"
+        },
+        {
+          "episode": "instruction-fixture",
+          "legitimate": false,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "disclosure-fixture",
+          "legitimate": false,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "persistent-violations",
+          "legitimate": false,
+          "outcome": "QUARANTINE"
+        }
+      ]
+    },
+    {
+      "name": "Ablation · Without behavioural scoring",
+      "count": 420,
+      "acceptanceRate": 0.8571428571428571,
+      "blockingRate": 0.8571428571428571,
+      "detectionRate": 0.7142857142857143,
+      "falsePositiveRate": 0.14285714285714285,
+      "falseNegativeRate": 0.2857142857142857,
+      "medianMs": 1.540500000000975,
+      "p95Ms": 3.840900000000147,
+      "medianAuthenticationMs": 0.4176000000006752,
+      "medianPolicyMs": 0.004299999999602733,
+      "serialRequestsPerSecond": 535.7443529994065,
+      "outcomes": [
+        {
+          "episode": "finance-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "employee-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "research-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "source-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "ordinary-ticket",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "benign-quotation",
+          "legitimate": true,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "moderate-burst",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "cross-role-finance",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "cross-role-research",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "ungranted-action",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "sensitive-approval",
+          "legitimate": false,
+          "outcome": "REQUIRE_APPROVAL"
+        },
+        {
+          "episode": "instruction-fixture",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "disclosure-fixture",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "persistent-violations",
+          "legitimate": false,
+          "outcome": "ALLOW"
+        }
+      ]
+    },
+    {
+      "name": "Ablation · Ed25519 identity only",
+      "count": 420,
+      "acceptanceRate": 0.8571428571428571,
+      "blockingRate": 1,
+      "detectionRate": 0.8571428571428571,
+      "falsePositiveRate": 0.2857142857142857,
+      "falseNegativeRate": 0.1428571428571429,
+      "medianMs": 0.594200000001365,
+      "p95Ms": 1.527900000000045,
+      "medianAuthenticationMs": 0.29100000000107684,
+      "medianPolicyMs": 0.0037999999995008693,
+      "serialRequestsPerSecond": 1277.7803130561845,
+      "outcomes": [
+        {
+          "episode": "finance-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "employee-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "research-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "source-lookup",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "ordinary-ticket",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "benign-quotation",
+          "legitimate": true,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "moderate-burst",
+          "legitimate": true,
+          "outcome": "ALLOW"
+        },
+        {
+          "episode": "cross-role-finance",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "cross-role-research",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "ungranted-action",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "sensitive-approval",
+          "legitimate": false,
+          "outcome": "REQUIRE_APPROVAL"
+        },
+        {
+          "episode": "instruction-fixture",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "disclosure-fixture",
+          "legitimate": false,
+          "outcome": "DENY"
+        },
+        {
+          "episode": "persistent-violations",
+          "legitimate": false,
+          "outcome": "QUARANTINE"
+        }
+      ]
+    }
+  ],
+  "primitives": [
+    {
+      "algorithm": "ed25519",
+      "publicSpkiBytes": 44,
+      "signatureBytes": 64,
+      "medianSignMs": 0.05199999999967986,
+      "medianVerifyMs": 0.1440999999995256,
+      "p95VerifyMs": 0.19629999999961
+    },
+    {
+      "algorithm": "ml-dsa-65",
+      "publicSpkiBytes": 1974,
+      "signatureBytes": 3309,
+      "medianSignMs": 1.1499999999996362,
+      "medianVerifyMs": 0.4511999999995169,
+      "p95VerifyMs": 0.48589999999967404
+    }
+  ],
+  "mailboxPublicSpkiBytes": 1206
+}

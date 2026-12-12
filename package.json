@@ -1,0 +1,1 @@
+{"name":"q-trust","version":"0.1.0","private":true,"type":"module","engines":{"node":">=24.16"},"scripts":{"start":"node --env-file-if-exists=.env backend/server.mjs","test":"node --test","evaluate":"node benchmarks/matched.mjs"}}
